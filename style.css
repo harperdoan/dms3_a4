@@ -1,0 +1,371 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 192, 203, 0.25), transparent 25%),
+    radial-gradient(circle at 90% 20%, rgba(178, 226, 255, 0.18), transparent 28%),
+    linear-gradient(135deg, #120d12, #20131b 45%, #0c0b0c);
+  color: #fff8f5;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+main {
+  width: 100%;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 6rem 8vw;
+  position: relative;
+}
+
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-card {
+  width: min(1100px, 100%);
+  padding: 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 36px;
+  background:
+    linear-gradient(135deg, rgba(255, 182, 193, 0.18), rgba(255, 255, 255, 0.06)),
+    rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #ffd3e2;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+}
+
+h1 {
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+  max-width: 1000px;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+}
+
+h3 {
+  font-size: 1.35rem;
+  margin: 1.6rem 0 0.7rem;
+}
+
+.subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.7rem);
+  max-width: 800px;
+  color: #ffe8ef;
+  font-weight: 650;
+}
+
+.profile-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.profile-strip div,
+.sticky-note,
+.paper-note,
+.lesson-card,
+.photo-card {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+}
+
+.profile-strip div {
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-strip strong {
+  display: block;
+  color: #ffd4e2;
+  margin-bottom: 0.3rem;
+}
+
+.profile-strip span {
+  color: #fff4ee;
+  font-size: 0.95rem;
+}
+
+.section-title {
+  max-width: 1000px;
+  margin-bottom: 3rem;
+}
+
+.diary-page {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.two-col,
+.image-text {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.image-text.reverse {
+  grid-template-columns: 1.2fr 0.9fr;
+}
+
+.paper-note {
+  background: #fffaf4;
+  color: #302329;
+  padding: 2rem;
+  border-radius: 30px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+.paper-note::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 36px;
+  width: 100px;
+  height: 30px;
+  background: rgba(255, 203, 216, 0.8);
+  transform: rotate(-3deg);
+  border-radius: 4px;
+}
+
+.paper-note.long p {
+  margin-bottom: 1rem;
+}
+
+.sticky-note {
+  background: #ffe1ec;
+  color: #3a2930;
+  padding: 2rem;
+  transform: rotate(1.4deg);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.25);
+}
+
+.sticky-note ul,
+.manifesto ul {
+  padding-left: 1.1rem;
+}
+
+.sticky-note li {
+  margin-bottom: 0.7rem;
+}
+
+.photo-card {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.8rem;
+  border-radius: 28px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.24);
+}
+
+.photo-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(255, 192, 203, 0.3), rgba(255, 255, 255, 0.08));
+}
+
+.photo-card img[src=""],
+.photo-card img:not([src]) {
+  display: none;
+}
+
+.photo-card figcaption {
+  font-size: 0.85rem;
+  color: #ffe2ec;
+  margin-top: 0.7rem;
+}
+
+.stacked-images {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.quote-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 192, 203, 0.18), transparent 36%),
+    rgba(0, 0, 0, 0.1);
+}
+
+blockquote {
+  font-size: clamp(4rem, 11vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.08em;
+  font-weight: 900;
+  max-width: 900px;
+  color: #fff;
+}
+
+.quote-page p:not(.eyebrow) {
+  max-width: 720px;
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  color: #ffe6ee;
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3rem;
+}
+
+.lesson-card {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 1.7rem;
+  backdrop-filter: blur(12px);
+}
+
+.lesson-card h3 {
+  margin-top: 0;
+  color: #ffd5e4;
+}
+
+.lesson-card p {
+  color: #fff0f3;
+}
+
+.final-note {
+  max-width: 920px;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffdfea;
+}
+
+.side-nav {
+  position: fixed;
+  z-index: 20;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.side-nav a {
+  font-size: 0.78rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffe3ec;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.side-nav a:hover {
+  background: #ffe1ec;
+  color: #241218;
+}
+
+.floating-stickers span:nth-child(1) {
+  top: 12%;
+  left: 4%;
+}
+
+.floating-stickers span:nth-child(2) {
+  top: 28%;
+  right: 8%;
+}
+
+.floating-stickers span:nth-child(3) {
+  bottom: 18%;
+  left: 7%;
+}
+
+.floating-stickers span:nth-child(4) {
+  bottom: 10%;
+  right: 14%;
+}
+
+.floating-stickers span:nth-child(5) {
+  top: 58%;
+  right: 4%;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 4rem 1.1rem;
+  }
+
+  .cover-card,
+  .paper-note,
+  .sticky-note {
+    padding: 1.4rem;
+  }
+
+  .profile-strip,
+  .two-col,
+  .image-text,
+  .image-text.reverse,
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    position: static;
+    transform: none;
+    display: flex;
+    overflow-x: auto;
+    padding: 0.8rem;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(14px);
+  }
+
+  h1 {
+    font-size: clamp(3.4rem, 17vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(2.6rem, 14vw, 4rem);
+  }
+
+  blockquote {
+    font-size: clamp(3.2rem, 16vw, 5rem);
+  }
+}
